@@ -1,0 +1,236 @@
+/* Purane styles yahan se shuru hote hain */
+body {
+    background: linear-gradient(-45deg, #0c0a1f, #1a143a, #3c306b, #1a143a);
+    background-size: 400% 400%;
+    color: #ffffff;
+    font-family: 'Lato', sans-serif;
+    display: flex;
+    justify-content: flex-start; /* Content ko upar se start karne ke liye */
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 20px; /* Thoda upar neeche padding */
+    box-sizing: border-box;
+    animation: backgroundPan 15s ease infinite;
+}
+
+@keyframes backgroundPan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 700px;
+}
+
+h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3.5rem;
+    color: #e0cffc;
+    letter-spacing: 2px;
+    margin-bottom: 0;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #a79ab8;
+    margin-bottom: 30px;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    background-color: #1a143a;
+    border: 2px solid #3c306b;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 1rem;
+    color: #ffffff;
+    resize: none;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+
+textarea::placeholder {
+    color: #7b6d9c;
+}
+
+.style-selector {
+    margin-bottom: 25px;
+    color: #a79ab8;
+    font-size: 1.1rem;
+}
+select {
+    background-color: #1a143a;
+    color: #e0cffc;
+    border: 2px solid #3c306b;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 1rem;
+    margin-left: 10px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+}
+select:focus {
+    outline: none;
+    border-color: #8e44ad;
+}
+
+button {
+    background: linear-gradient(90deg, #8e44ad, #c33764);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 30px;
+}
+
+button:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #c33764a0;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#results-wrapper {
+    text-align: left;
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#results-wrapper:not(.hidden) {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.title-card {
+    background-color: #1a143a;
+    padding: 20px 60px 20px 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    color: #e0cffc;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.analysis-section {
+    background-color: rgba(26, 20, 58, 0.5);
+    padding: 15px 20px;
+    border-left: 4px solid #8e44ad;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 20px;
+    position: relative;
+}
+.analysis-section h2 {
+    font-family: 'Bebas Neue', cursive;
+    color: #a79ab8;
+    font-size: 1.5rem;
+    margin: 0 0 5px 0;
+    letter-spacing: 1px;
+}
+.analysis-section p {
+    color: #e0cffc;
+    font-size: 1.1rem;
+    margin: 0;
+    line-height: 1.6;
+    padding-right: 40px;
+    word-wrap: break-word;
+}
+
+.copy-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a79ab8;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.2s ease;
+}
+.copy-icon:hover {
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.2);
+}
+
+.hidden { display: none; }
+
+.loader {
+  border: 5px solid #3c306b;
+  border-top: 5px solid #a79ab8;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* NAYA: Image ke liye styles yahan se shuru hote hain */
+#image-container {
+    min-height: 100px; /* Loader dikhane ke liye minimum height */
+}
+
+#dream-image {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+    border: 2px solid #3c306b;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+#image-loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#image-loader .dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 5px;
+    background-color: #a79ab8;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+#image-loader .dot:nth-child(1) { animation-delay: -0.32s; }
+#image-loader .dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1.0); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+    h1 {
+        font-size: 2.5rem;
+    }
+    .title-card {
+        font-size: 1.8rem;
+    }
+    .analysis-section p {
+        font-size: 1rem;
+    }
+}
+

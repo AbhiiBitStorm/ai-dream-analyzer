@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Dream Analyzer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>AI Dream Analyzer</h1>
+        <p class="subtitle">Get a deep analysis & visual of your dreams</p>
+        
+        <textarea id="dream-input" placeholder="Describe your dream here..."></textarea>
+        
+        <div class="style-selector">
+            <label for="title-style">Choose a Title Style:</label>
+            <select id="title-style">
+                <option value="Cinematic">Cinematic</option>
+                <option value="Mysterious">Mysterious</option>
+                <option value="Horror">Horror</option>
+                <option value="Funny">Funny</option>
+                <option value="Fantasy">Fantasy</option>
+            </select>
+        </div>
+        
+        <button id="generate-btn">Analyze My Dream ✨</button>
+        
+        <div id="loader" class="hidden"></div>
+
+        <div id="results-wrapper" class="hidden">
+            <div id="title-container"></div>
+            <div class="analysis-section" id="summary-container">
+                <h2>Dream Summary</h2>
+                <p></p>
+            </div>
+            <div class="analysis-section" id="analysis-container">
+                <h2>Dream Analysis</h2>
+                <p></p>
+            </div>
+            <div class="analysis-section" id="image-prompt-container">
+                <h2>AI Image Prompt</h2>
+                <p></p>
+            </div>
+
+            <!-- NAYA: Image dikhane ke liye section -->
+            <div class="analysis-section" id="image-container">
+                <h2>Dream Visualization</h2>
+                <div id="image-loader" class="hidden">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <img id="dream-image" src="" alt="AI generated dream visualization" class="hidden"/>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
